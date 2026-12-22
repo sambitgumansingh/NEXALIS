@@ -8,8 +8,17 @@ import SplashScreen from "@/components/SplashScreen";
 import { Shield, Sparkles, Database } from "lucide-react";
 
 export default function MarvelNexusHome() {
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(false);
   const [characters, setCharacters] = useState<any[]>([]);
+
+
+  useEffect(() => {
+  const splashSeen = sessionStorage.getItem("nexalis-splash-seen");
+
+  if (!splashSeen) {
+    setShowSplash(true);
+  }
+}, []);
 
   useEffect(() => {
     async function loadData() {
@@ -33,8 +42,15 @@ export default function MarvelNexusHome() {
 
   return (
     <>
-      {/* 3-Second Automatic Splash Screen */}
-      {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+    
+     {showSplash && (
+  <SplashScreen
+    onComplete={() => {
+      sessionStorage.setItem("nexalis-splash-seen", "true");
+      setShowSplash(false);
+    }}
+  />
+)}
 
       {/* Main Home Page */}
       <main className="min-h-screen bg-[#030712] text-white relative selection:bg-red-600 selection:text-white overflow-x-hidden">

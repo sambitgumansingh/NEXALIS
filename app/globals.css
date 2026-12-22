@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #030712;
+  color: #ededed;
+}
+
+/* Animations for every page */
+@keyframes rise { from { opacity: 0; transform: translateY(40px) rotateX(25deg) scale(0.9); } }
+@keyframes slam { from { opacity: 0; transform: scale(1.8); filter: blur(12px); } }
+@keyframes grow { from { width: 0; } }
+@keyframes drift { to { transform: scale(1.12); } }
+@keyframes shine { to { left: 130%; } }
+
+main h1 { animation: slam 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
+main .grid > * { animation: rise 0.6s ease-out backwards; transition: transform 0.25s, box-shadow 0.25s; }
+main .grid > *:nth-child(2) { animation-delay: 0.08s; }
+main .grid > *:nth-child(3) { animation-delay: 0.16s; }
+main .grid > *:nth-child(4) { animation-delay: 0.24s; }
+main .grid > *:nth-child(5) { animation-delay: 0.32s; }
+main .grid > *:nth-child(n + 6) { animation-delay: 0.4s; }
+
+main .grid > a { position: relative; overflow: hidden; }
+main .grid > a:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 0 30px rgba(239, 68, 68, 0.5); }
+main .grid > a::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 35%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg); pointer-events: none;
+}
+main .grid > a:hover::after { animation: shine 0.7s; }
+
+main .h-2 > div, main .h-2\.5 > div { animation: grow 1.2s ease-out backwards; }
+.ken-burns { animation: drift 18s ease-in-out infinite alternate; }
+.menu-in { animation: rise 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Cinematic touches */
+@keyframes hit-left { 50% { transform: translateX(45%) rotate(8deg) scale(1.1); } }
+@keyframes hit-right { 50% { transform: translateX(-45%) rotate(-8deg) scale(1.1); } }
+.clash-left { animation: hit-left 0.9s ease-in-out; }
+.clash-right { animation: hit-right 0.9s ease-in-out; }
+
+/* Page transition: fade in with a gold light sweep that never blocks clicks */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes sweep { from { left: -40%; opacity: 1; } to { left: 120%; opacity: 1; } }
+.page-fade { animation: fade-in 0.5s ease-out backwards; }
+.page-sweep { position: fixed; top: 0; bottom: 0; left: -40%; width: 30%; z-index: 60; opacity: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(251, 191, 36, 0.35), transparent); animation: sweep 0.8s ease-in-out; }
+
+
+
+  /* Page transition: fade in with a gold light sweep that never blocks clicks */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes sweep { from { left: -40%; opacity: 1; } to { left: 120%; opacity: 1; } }
+.page-fade { animation: fade-in 0.5s ease-out backwards; }
+.page-sweep {
+  position: fixed; top: 0; bottom: 0; left: -40%; width: 30%;
+  z-index: 60; opacity: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(251, 191, 36, 0.35), transparent);
+  animation: sweep 0.8s ease-in-out;
 }
