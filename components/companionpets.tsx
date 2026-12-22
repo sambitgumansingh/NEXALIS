@@ -102,66 +102,73 @@ export default function CompanionPets() {
   return (
     <>
       {/* 1. FLOATING J.A.R.V.I.S. (Bottom-Left) */}
-      <div className="fixed bottom-6 left-6 z-40 flex flex-col items-center">
-        <button
-          onClick={() => setActiveCompanion("jarvis")}
-          className="group relative w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center transition-transform hover:scale-110 active:scale-95"
-          title="Activate J.A.R.V.I.S."
-        >
-          <div className="absolute inset-0 rounded-full bg-cyan-500/25 blur-xl animate-pulse" />
+<div className="fixed bottom-6 left-6 z-40 flex flex-col items-center">
+  <button
+    onClick={() => setActiveCompanion("jarvis")}
+    className="group relative w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center transition-transform hover:scale-110 active:scale-95"
+    title="Activate J.A.R.V.I.S."
+  >
+    <div className="absolute inset-0 rounded-full bg-cyan-500/25 blur-xl animate-pulse" />
 
-          <div
-            className="absolute inset-0 rounded-full border-2 border-dashed border-cyan-400/60 animate-spin"
-            style={{ animationDuration: "10s" }}
-          />
-          <div
-            className="absolute -inset-1.5 rounded-full border border-cyan-500/30 animate-spin"
-            style={{ animationDuration: "18s", animationDirection: "reverse" }}
-          />
+    <div
+      className="absolute inset-0 rounded-full border-2 border-dashed border-cyan-400/60 animate-spin"
+      style={{ animationDuration: "10s" }}
+    />
 
-          <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-cyan-400 bg-black shadow-[0_0_25px_rgba(6,182,212,0.8)]">
-            <img
-              src="/jarvis.jpg"
-              alt="J.A.R.V.I.S."
-              className="w-full h-full object-cover animate-[spin_25s_linear_infinite]"
-            />
-            <div className="absolute inset-0 bg-cyan-500/10 mix-blend-screen" />
-          </div>
+    <div
+      className="absolute -inset-1.5 rounded-full border border-cyan-500/30 animate-spin"
+      style={{
+        animationDuration: "18s",
+        animationDirection: "reverse",
+      }}
+    />
 
-          <span className="absolute -bottom-5 text-[9px] font-mono font-bold tracking-[0.2em] text-cyan-300 bg-black/80 px-2 py-0.5 rounded border border-cyan-500/40 backdrop-blur-md">
-            J.A.R.V.I.S.
-          </span>
-        </button>
-      </div>
+    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-cyan-400 bg-black shadow-[0_0_25px_rgba(6,182,212,0.8)]">
+      <img
+        src="/jarvis.jpg"
+        alt="J.A.R.V.I.S."
+        className="w-full h-full object-cover animate-[spin_25s_linear_infinite]"
+      />
 
-      {/* 2. ANIMATED MISS MINUTES (Bottom-Right) */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-center">
-        <button
-          onClick={() => setActiveCompanion("missminutes")}
-          className="group relative flex flex-col items-center transition-all duration-200 hover:scale-110 active:scale-95"
-          title="Miss Minutes (Click to chat!)"
-        >
-          <div className="absolute -inset-3 bg-amber-500/30 rounded-full blur-2xl animate-pulse pointer-events-none" />
+      <div className="absolute inset-0 bg-cyan-500/10 mix-blend-screen" />
+    </div>
 
-          <div
-            className={`relative w-20 h-24 sm:w-24 sm:h-28 flex items-center justify-center transition-transform duration-300 ${
-              facingLeft ? "scale-x-[-1]" : ""
-            }`}
-          >
-            <img
-              src="/miss-minutes.gif"
-              alt="Miss Minutes AI"
-              className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_15px_rgba(245,158,11,0.5)]"
-            />
-          </div>
+    {/* Fixed Label Position */}
+    <span className="absolute -bottom-5 whitespace-nowrap text-[9px] font-mono font-bold tracking-[0.2em] text-cyan-300 bg-black/80 px-2 py-0.5 rounded border border-cyan-500/40 backdrop-blur-md">
+      J.A.R.V.I.S.
+    </span>
+  </button>
+</div>
 
-          <div className="text-center mt-1">
-            <span className="text-[9px] font-mono font-bold tracking-widest text-amber-300 bg-black/80 px-2.5 py-0.5 rounded-full border border-amber-500/40 backdrop-blur-md shadow-lg">
-              MISS MINUTES
-            </span>
-          </div>
-        </button>
-      </div>
+
+{/* 2. ANIMATED MISS MINUTES (Bottom-Right) */}
+<div className="fixed bottom-6 right-6 z-40 flex flex-col items-center">
+  <button
+    onClick={() => setActiveCompanion("missminutes")}
+    className="group relative w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
+    title="Miss Minutes (Click to chat!)"
+  >
+    <div className="absolute -inset-3 bg-amber-500/30 rounded-full blur-2xl animate-pulse pointer-events-none" />
+
+    {/* Same container dimensions as J.A.R.V.I.S. */}
+    <div
+      className={`relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center transition-transform duration-300 ${
+        facingLeft ? "scale-x-[-1]" : ""
+      }`}
+    >
+      <img
+        src="/miss-minutes.gif"
+        alt="Miss Minutes AI"
+        className="w-full h-full object-contain pointer-events-none drop-shadow-[0_0_15px_rgba(245,158,11,0.5)]"
+      />
+    </div>
+
+    {/* Fixed Label Position */}
+    <span className="absolute -bottom-5 whitespace-nowrap text-[9px] font-mono font-bold tracking-widest text-amber-300 bg-black/80 px-2.5 py-0.5 rounded-full border border-amber-500/40 backdrop-blur-md shadow-lg">
+      MISS MINUTES
+    </span>
+  </button>
+</div>
 
       {/* 3. AI CHAT MODAL */}
       {activeCompanion && (
