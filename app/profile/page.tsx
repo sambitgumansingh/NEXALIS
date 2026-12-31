@@ -5,16 +5,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
 import { TIER_STYLE, tierOf, refreshCards } from "@/lib/cards";
+import { power } from "@/lib/teams";
 import FlipCard from "@/components/FlipCard";
 
-const FIELDS = [["favorite_hero", "Favourite hero"], ["favorite_team", "Favourite team"], ["favorite_movie", "Favourite movie"], ["next_movie", "Movie I want to see"], ["bio", "About me"]];
+const FIELDS = [["codename", "Codename"], ["city", "Base of operations"], ["side", "Civil War side"], ["dream_power", "Power I wish I had"], ["favorite_villain", "Favourite villain"], ["favorite_comic", "Favourite comic"], ["favorite_hero", "Favourite hero"], ["favorite_team", "Favourite team"], ["favorite_movie", "Favourite movie"], ["next_movie", "Movie I want to see"], ["bio", "About me"]];
 
 export default function ProfilePage() {
   const router = useRouter();
   const [profile, setProfile] = useState<any>(null);
   const [cards, setCards] = useState<any[]>([]);
   const [hero, setHero] = useState<any>(null);
-  const [solved, setSolved] = useState(0);
+  const [stats, setStats] = useState<any[]>([]);
   const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -33,8 +34,8 @@ export default function ProfilePage() {
       findHero(p.data?.favorite_hero);
       const c = await supabase.from("user_cards").select("copies, characters(*)");
       setCards((c.data || []).map((row: any) => ({ ...row.characters, copies: row.copies })));
-      const log = await supabase.from("riddle_log").select("riddle_id", { count: "exact", head: true }).eq("solved", true);
-      setSolved(log.count || 0);
+      const s = await supabase.rpc("my_stats");
+      setStats(s.data || []);
     }
     load();
   }, [router]);
@@ -51,6 +52,16 @@ export default function ProfilePage() {
   const logout = async () => { await supabase.auth.signOut(); refreshCards(); router.push("/"); };
   if (!profile) return <main className="p-8 text-white">Opening your file...</main>;
 
+  const sum = (key: string) => stats.reduce((n, row) => n + Number(row[key]), 0);
+  const solved = sum("solved");
+  const accuracy = sum("tries") ? Math.round((solved / sum("tries")) * 100) : 0;
+  const xp = stats.reduce((n, row) => n + Number(row.solved) * row.difficulty * 25, 0);
+  const strongest = [...cards].sort((a, b) => power(b) - power(a))[0];
+  const badges = [
+    ["First card", cards.length >= 1], ["Collector: 10 cards", cards.length >= 10],
+    ["Scholar: 10 quests", solved >= 10], ["Elite owner", cards.some((c) => tierOf(c) === "elite")],
+    ["Supreme owner", cards.some((c) => tierOf(c) === "supreme")], ["Sharp mind: 80% accuracy", solved >= 5 && accuracy >= 80],
+  ] as [string, boolean][];
   const level = cards.length >= 100 ? 7 : cards.length >= 50 ? 5 : cards.length >= 10 ? 3 : 1;
 
   return (
@@ -91,6 +102,33 @@ export default function ProfilePage() {
             ))}
           </dl>
           <p role="status" className="text-sm text-amber-300 mt-3">{message}</p>
+        </section>
+
+        <section className="mt-5 grid md:grid-cols-2 gap-5">
+          <div className="rounded-xl border border-slate-700 bg-slate-950 p-5">
+            <h2 className="text-xl font-black uppercase">Marvel knowledge</h2>
+            <p className="text-sm text-slate-400 mt-1">{xp} XP, {accuracy}% accuracy</p>
+            {["Normal", "Gold", "Elite", "Supreme"].map((name, i) => {
+              const row = stats.find((r) => r.difficulty === i + 1);
+              return (
+                <div key={name} className="mt-3 text-sm">
+                  <div className="flex justify-between"><span>{name} questions</span><span>{row?.solved || 0} solved</span></div>
+                  <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div className="h-full bg-red-600" style={{ width: `${row ? (row.solved / row.attempted) * 100 : 0}%` }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="rounded-xl border border-slate-700 bg-slate-950 p-5">
+            <h2 className="text-xl font-black uppercase">Commendations</h2>
+            <div className="grid grid-cols-2 gap-2 mt-3 text-xs text-center">
+              {badges.map(([name, earned]) => (
+                <div key={name} className={`rounded-lg border p-3 ${earned ? "border-amber-400 bg-amber-950/60 text-amber-200" : "border-slate-800 text-slate-600"}`}>{name}</div>
+              ))}
+            </div>
+            <p className="mt-4 text-sm">Strongest asset: <b className="text-red-400">{strongest ? `${strongest.name}, ${power(strongest)}%` : "none yet"}</b></p>
+          </div>
         </section>
 
         <div className="grid grid-cols-4 gap-2 mt-5 text-center text-xs capitalize">
