@@ -50,15 +50,20 @@ main .h-2 > div, main .h-2\.5 > div { animation: grow 1.2s ease-out backwards; }
 .page-sweep { position: fixed; top: 0; bottom: 0; left: -40%; width: 30%; z-index: 60; opacity: 0; pointer-events: none;
   background: linear-gradient(100deg, transparent, rgba(251, 191, 36, 0.35), transparent); animation: sweep 0.8s ease-in-out; }
 
+/* Card rewards and collected cards */
+@keyframes reveal { from { transform: rotateY(180deg) scale(0.3); opacity: 0; } }
+.card-reveal { animation: reveal 1s ease-out backwards; }
+.foil { background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%); background-size: 250% 100%; animation: foil 3s linear infinite; }
+@keyframes foil { from { background-position: 150% 0; } to { background-position: -100% 0; } }
 
-
-  /* Page transition: fade in with a gold light sweep that never blocks clicks */
-@keyframes fade-in { from { opacity: 0; } }
-@keyframes sweep { from { left: -40%; opacity: 1; } to { left: 120%; opacity: 1; } }
-.page-fade { animation: fade-in 0.5s ease-out backwards; }
-.page-sweep {
-  position: fixed; top: 0; bottom: 0; left: -40%; width: 30%;
-  z-index: 60; opacity: 0; pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(251, 191, 36, 0.35), transparent);
-  animation: sweep 0.8s ease-in-out;
+/* Phone layout */
+@media (max-width: 640px) {
+  main .grid:has(> .\[perspective\:1000px\]) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  main .grid > .\[perspective\:1000px\] { height: 16rem; }
+  main .grid > .\[perspective\:1000px\] h3 { font-size: 0.9rem; line-height: 1.2; }
+  main .grid > .\[perspective\:1000px\] .relative.h-full { overflow-y: auto; padding: 0.5rem; gap: 0.25rem; }
+  main .\[perspective\:1200px\] { height: 26rem; }
+  main h1 { font-size: 2.75rem; line-height: 1.1; }
+  .fixed.bottom-6.left-6 { left: 0.5rem; bottom: 1.5rem; transform: scale(0.7); transform-origin: bottom left; }
+  .fixed.bottom-6.right-6 { right: 0.5rem; bottom: 1rem; transform: scale(0.65); transform-origin: bottom right; }
 }

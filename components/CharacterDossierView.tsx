@@ -6,11 +6,30 @@ import { ArrowLeft, RotateCw } from "lucide-react";
 import CompanionPets from "@/components/companionpets";
 import { STATS, power } from "@/lib/teams";
 import { onImgError } from "@/lib/img";
+import { useCollection, useSession } from "@/lib/cards";
 
 export default function CharacterDossierView({ hero }: { hero: any }) {
   const [flipped, setFlipped] = useState(false);
   const best = [...STATS].sort((a, b) => hero[b] - hero[a])[0];
   const face = "absolute inset-0 rounded-3xl overflow-hidden border-2 bg-slate-950 [backface-visibility:hidden]";
+
+  const copies = useCollection()[hero.id];
+  const { ready, loggedIn } = useSession();
+
+  if (!ready || !copies) {
+    return (
+      <main className="min-h-screen flex flex-col items-center justify-center gap-4 text-center text-white p-6 pb-32">
+        <img src={hero.image_url} alt={hero.name} onError={onImgError} className="w-48 h-64 object-cover object-top rounded-2xl grayscale" />
+        <h1 className="text-3xl font-black uppercase">{hero.name}</h1>
+        <p>{!ready ? "Checking your collection..." : "This card is not unlocked."}</p>
+        {ready && (
+          <Link href={loggedIn ? "/quest" : "/auth"} className="px-6 py-3 rounded-full bg-red-600 text-sm font-bold uppercase">
+            {loggedIn ? "Win it in Quests" : "Log in"}
+          </Link>
+        )}
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-[#030712] text-white px-4 sm:px-8 py-8 pb-32">
