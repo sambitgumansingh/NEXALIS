@@ -64,6 +64,6 @@ main .h-2 > div, main .h-2\.5 > div { animation: grow 1.2s ease-out backwards; }
   main .grid > .\[perspective\:1000px\] .relative.h-full { overflow-y: auto; padding: 0.5rem; gap: 0.25rem; }
   main .\[perspective\:1200px\] { height: 26rem; }
   main h1 { font-size: 2.75rem; line-height: 1.1; }
-  .fixed.bottom-6.left-6 { left: 0.5rem; bottom: 1.5rem; transform: scale(0.7); transform-origin: bottom left; }
-  .fixed.bottom-6.right-6 { right: 0.5rem; bottom: 1rem; transform: scale(0.65); transform-origin: bottom right; }
+  .fixed.bottom-6.left-6 { left: 0.5rem; bottom: 1.5rem; transform: scale(0.9); transform-origin: bottom left; }
+  .fixed.bottom-6.right-6 { right: 0.5rem; bottom: 1rem; transform: scale(0.85); transform-origin: bottom right; }
 }

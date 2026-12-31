@@ -11,12 +11,14 @@ import CharacterGrid from "@/components/CharacterGrid";
 import SplashScreen from "@/components/SplashScreen";
 import { Shield, Sparkles, Shuffle } from "lucide-react";
 
-// Stays true while moving between pages, resets on a browser refresh
-let splashSeen = false;
-
 export default function MarvelNexusHome() {
   const router = useRouter();
-  const [showSplash, setShowSplash] = useState(!splashSeen);
+  const [showSplash, setShowSplash] = useState<boolean | null>(null); // null while checking
+
+  // The splash plays once per browser tab, not again on refresh
+  useEffect(() => {
+    setShowSplash(!sessionStorage.getItem("splashSeen"));
+  }, []);
   const [characters, setCharacters] = useState<any[]>([]);
   const [summoned, setSummoned] = useState<any>(null);
 
@@ -35,7 +37,7 @@ export default function MarvelNexusHome() {
   }, []);
 
   const finishSplash = useCallback(() => {
-    splashSeen = true;
+    sessionStorage.setItem("splashSeen", "1");
     setShowSplash(false);
   }, []);
 
@@ -45,6 +47,7 @@ export default function MarvelNexusHome() {
   };
 
   // Nothing from the home page renders until the splash ends
+  if (showSplash === null) return <main className="min-h-screen bg-[#030712]" />;
   if (showSplash) return <SplashScreen onComplete={finishSplash} />;
 
   return (

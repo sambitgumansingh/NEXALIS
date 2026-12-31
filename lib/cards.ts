@@ -18,7 +18,7 @@ let cache: Promise<any> | null = null; // one request shared by all cards
 export const refreshCards = () => { cache = null; };
 
 export function useCollection() {
-  const [owned, setOwned] = useState<Record<string, number>>({});
+  const [owned, setOwned] = useState<Record<string, number> | null>(null); // null while loading
   useEffect(() => {
     cache ??= Promise.resolve(supabase.from("user_cards").select("*"));
     cache.then(({ data }) => setOwned(Object.fromEntries((data || []).map((c: any) => [c.character_id, c.copies]))));

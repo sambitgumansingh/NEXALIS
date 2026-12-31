@@ -53,7 +53,7 @@ export default function Multiverse() {
               <span className="flex-1 border rounded-xl p-3 bg-slate-950" style={{ borderColor: u.color }}>
                 <span className="block font-black">{u.designation}: {u.name}</span>
                 <span className="text-xs text-slate-400">{u.year}</span>
-                {open === u.id && <span className="block text-sm mt-2">{u.about}</span>}
+                {open === u.id && <span className="block text-sm mt-2">{u.about} {u.story}{u.heroes && <span className="block mt-2 text-amber-300">Key characters: {u.heroes}</span>}</span>}
               </span>
             </button>
           ))}

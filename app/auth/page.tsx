@@ -46,6 +46,12 @@ export default function AuthPage() {
         <div className="w-full max-w-sm mx-auto bg-black/65 backdrop-blur-md border border-amber-500/40 rounded-3xl p-6 space-y-3">
           <Link href="/" className="text-xs text-slate-400">Back to home</Link>
           <h1 className="text-3xl font-black uppercase">{register ? "Join Nexalis" : "Welcome back"}</h1>
+          <p className="text-sm text-slate-300">{register ? "Your agent file opens the moment you enlist." : "Agent, your vault is waiting."}</p>
+          <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
+            {[["Solve", "riddles"], ["Collect", "4 card tiers"], ["Unlock", "hero dossiers"]].map(([a, b]) => (
+              <div key={a} className="rounded-lg border border-red-600/60 bg-red-950/50 py-2"><b className="block text-sm uppercase text-amber-300">{a}</b>{b}</div>
+            ))}
+          </div>
           {(["username", "email", "password"] as const).filter((k) => register || k !== "username").map((k) => (
             <input key={k} type={k === "username" ? "text" : k} placeholder={k} aria-label={k} value={form[k]}
               onChange={(e) => setForm({ ...form, [k]: e.target.value })}

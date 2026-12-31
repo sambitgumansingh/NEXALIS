@@ -13,16 +13,17 @@ export default function CharacterDossierView({ hero }: { hero: any }) {
   const best = [...STATS].sort((a, b) => hero[b] - hero[a])[0];
   const face = "absolute inset-0 rounded-3xl overflow-hidden border-2 bg-slate-950 [backface-visibility:hidden]";
 
-  const copies = useCollection()[hero.id];
+  const owned = useCollection();
+  const copies = owned?.[hero.id];
   const { ready, loggedIn } = useSession();
 
-  if (!ready || !copies) {
+  if (!ready || !owned || !copies) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center gap-4 text-center text-white p-6 pb-32">
         <img src={hero.image_url} alt={hero.name} onError={onImgError} className="w-48 h-64 object-cover object-top rounded-2xl grayscale" />
         <h1 className="text-3xl font-black uppercase">{hero.name}</h1>
-        <p>{!ready ? "Checking your collection..." : "This card is not unlocked."}</p>
-        {ready && (
+        <p>{!ready || !owned ? "Checking your collection..." : "This card is not unlocked."}</p>
+        {ready && owned && (
           <Link href={loggedIn ? "/quest" : "/auth"} className="px-6 py-3 rounded-full bg-red-600 text-sm font-bold uppercase">
             {loggedIn ? "Win it in Quests" : "Log in"}
           </Link>

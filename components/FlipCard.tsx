@@ -9,7 +9,7 @@ import { TIER_STYLE, tierOf, useCollection, useSession } from "@/lib/cards";
 export default function FlipCard({ char }: { char: any }) {
   const router = useRouter();
   const [flipped, setFlipped] = useState(false);
-  const copies = useCollection()[char.id];
+  const copies = useCollection()?.[char.id];
   const tier = tierOf(char);
   const { loggedIn } = useSession();
   const [notice, setNotice] = useState("");
@@ -32,6 +32,7 @@ export default function FlipCard({ char }: { char: any }) {
           <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black to-transparent">
             <h3 className="text-xl font-black">{char.name}</h3>
             <p className="text-xs text-slate-300">Power {power(char)}%. Click to flip.</p>
+            {copies && <button onClick={openDossier} className="mt-2 w-full py-1.5 rounded bg-red-600 text-xs font-bold uppercase">Open dossier</button>}
           </div>
         </div>
 
